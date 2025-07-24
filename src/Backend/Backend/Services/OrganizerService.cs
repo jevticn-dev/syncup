@@ -182,7 +182,7 @@ namespace Backend.Services
                 {
                     ActivityId = a.ActivityID,
                     EventId = a.EventID,
-                    Title = a.Description,
+                    Title = a.Title,
                     StartDate = a.StartTime,
                     EndDate = a.EndTime,
                     Description = a.Description,
