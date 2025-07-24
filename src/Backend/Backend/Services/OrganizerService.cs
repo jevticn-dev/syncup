@@ -122,6 +122,7 @@ namespace Backend.Services
                     Location = e.Location,
                     Description = e.Description,
                     ImageUrl = e.ImageUrl,
+                    ParentEventId = e.ParentEventId
                 })
                 .ToListAsync();
             List<Event> subevents = AllEvents
