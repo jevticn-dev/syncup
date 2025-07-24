@@ -139,7 +139,8 @@ namespace Backend.Services
                     StartTime = a.StartTime,
                     EndTime = a.EndTime,
                     Category = a.Category,
-                    EventID = a.EventID
+                    EventID = a.EventID,
+                    Title = a.Title
                 })
                 .ToListAsync();
             foreach (EventActivity activity in mainEventActivities)
@@ -157,7 +158,8 @@ namespace Backend.Services
                         StartTime = a.StartTime,
                         EndTime = a.EndTime,
                         Category = a.Category,
-                        EventID = a.EventID
+                        EventID = a.EventID,
+                        Title = a.Title
                     })
                     .ToListAsync();
                 AllActivities.AddRange(subeventActivities);
