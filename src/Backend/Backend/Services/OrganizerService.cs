@@ -193,16 +193,22 @@ namespace Backend.Services
         }
         public Task CreateActivity(ActivityDto activity)
         {
-            if(activity == null) 
+            if (activity == null)
                 throw new ArgumentNullException(nameof(activity), "Activity cannot be null.");
+
+            var startUtc = DateTime.SpecifyKind(activity.StartDate, DateTimeKind.Utc);
+            var endUtc = DateTime.SpecifyKind(activity.EndDate, DateTimeKind.Utc);
+
             EventActivity e = new EventActivity
             {
                 Description = activity.Description,
-                StartTime = activity.StartDate,
-                EndTime = activity.EndDate,
+                StartTime = startUtc,
+                EndTime = endUtc,
                 Category = activity.Category,
-                EventID = activity.EventId
+                EventID = activity.EventId,
+                Title = activity.Title
             };
+
             _context.EventActivities.Add(e);
             try
             {
@@ -212,6 +218,7 @@ namespace Backend.Services
             {
                 throw;
             }
+
         }
     }
 }
