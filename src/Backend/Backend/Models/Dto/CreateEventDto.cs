@@ -47,7 +47,6 @@ namespace Backend.Models.Dto
         public DateTime ValidUntil { get; set; }
         [Required]
         public int Quota { get; set; }
-
         [Required]
         public string Description { get; set; }
     }
